@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-024942-6B60-MinimumAbelianCayleyHostDegreeOfBPrime",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine the minimum degree $\\rho_{\\mathrm{ab}}(B^{\\prime})$ of a finite abelian Cayley graph that contains $B^{\\prime}$ as an induced subgraph. Give its exact value $d\\in\\{6,7,8\\}$, a host of degree $d$, and a proof that every finite abelian Cayley host for $B^{\\prime}$ has degree at least $d$.",
+          "title": "Minimum abelian Cayley host degree of the graph B prime",
+          "value": "The graph B has minimum abelian Cayley host degree six. This question asks whether attaching the two-edge path raises that minimum when the order of the host may vary."
+        },
+        "zh": {
+          "statement": "确定含图 $B^{\\prime}$ 作为诱导子图的有限阿贝尔 Cayley 图的最小度数 $\\rho_{\\mathrm{ab}}(B^{\\prime})$。给出确切值 $d\\in\\{6,7,8\\}$ 和一个度数为 $d$ 的宿主，并证明 $B^{\\prime}$ 的每个有限阿贝尔 Cayley 宿主的度数至少为 $d$。",
+          "title": "图 B 撇的最小阿贝尔 Cayley 宿主度数",
+          "value": "图 B 的最小阿贝尔 Cayley 宿主度数为六。这个子问考察允许宿主阶数变化时，增接一条长度为二的路径是否会提高最小宿主度数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rigobert Fokam Souop",
+          "Laurent Bitjoka"
+        ],
+        "locator": "Section Eight, Problem One, the minimum abelian Cayley host degree of B prime.",
+        "path": "README.md",
+        "prior_credit": "Fokam Souop and Bitjoka establish the degree lower bound of six in Example Four dot Eighteen using Corollary Four dot Seven. In Remark Five dot Three they give a cyclic host of degree eight and combine it with a finite computation to obtain the minimum host order of thirty. Proposition Five dot Four retains the degree range from six to eight.",
+        "revision": "20003c523d58908d6f428f1e35fca3191c8ec589",
+        "sha256": "b3ccf016a13f3c9dc4e72d6dcbe7012457d664f381876166401c276608bb1b27"
+      },
+      "state": "preparing",
+      "target_digest": "46680c86388b09eaecfc2c3f113e21e39492422c1ce4799578ae737d99314cc9"
+    }
+  }
 }
