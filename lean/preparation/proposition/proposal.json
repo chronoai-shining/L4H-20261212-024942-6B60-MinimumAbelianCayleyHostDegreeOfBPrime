@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Take two disjoint copies of the graph obtained by subdividing one edge of $K_4$ once. Join a new vertex $z$ to the subdivision vertex of each copy to form $B$. Attach a path $z,\\ell_1,\\ell_2$ with two new vertices at $z$ to obtain $B^{\\prime}$.",
+      "id": "graph",
+      "lean_fragment": "def bPrimeEdges : List (Fin 13 × Fin 13) :=\n  [(1, 2), (1, 3), (1, 4), (2, 3), (2, 4), (3, 5), (4, 5),\n   (6, 7), (6, 8), (6, 9), (7, 8), (7, 9), (8, 10), (9, 10),\n   (0, 5), (0, 10), (0, 11), (11, 12)]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A host uses a finite additive abelian group $\\Gamma$ of any order",
+      "id": "ambient-group",
+      "lean_fragment": "def bPrimeHasHostOfDegree (degree : ℕ) : Prop :=\n  ∃ (A : Type) (group : AddCommGroup A) (_ : Finite A),\n    @bPrimeHasHostOfDegreeOver A group degree",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and a connection set $S\\subseteq\\Gamma\\setminus\\{0\\}$ with $S=-S$. Its vertices $x,y$ are adjacent exactly when $x-y\\in S$, so its degree is $|S|$.",
+      "id": "connection-and-degree",
+      "lean_fragment": "∃ (S : Set A) (label : Fin 13 → A),\n    0 ∉ S ∧ (∀ s ∈ S, -s ∈ S) ∧ Nat.card S = degree ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The induced embedding is an injective labelling $\\lambda:V(B^{\\prime})\\to\\Gamma$ such that for every pair of distinct vertices $u,v$, adjacency in $B^{\\prime}$ is equivalent to $\\lambda(u)-\\lambda(v)\\in S$.",
+      "id": "induced-embedding",
+      "lean_fragment": "Function.Injective label ∧\n    ∀ u v : Fin 13, u ≠ v →\n      (((u, v) ∈ bPrimeEdges ∨ (v, u) ∈ bPrimeEdges) ↔ label u - label v ∈ S)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Give its exact value $d\\in\\{6,7,8\\}$, a host of degree $d$, and a proof that every finite abelian Cayley host for $B^{\\prime}$ has degree at least $d$.",
+      "id": "candidate-and-attainment",
+      "lean_fragment": "∃ degree : ℕ,\n    (degree = 6 ∨ degree = 7 ∨ degree = 8) ∧\n    bPrimeHasHostOfDegree degree ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and a proof that every finite abelian Cayley host for $B^{\\prime}$ has degree at least $d$.",
+      "id": "universal-minimality",
+      "lean_fragment": "∀ otherDegree : ℕ, bPrimeHasHostOfDegree otherDegree → degree ≤ otherDegree",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-20003c523d58908d6f428f1e35fca3191c8ec589",
+  "reading": {
+    "en": {
+      "contribution": "Determine the exact minimum degree for the extended graph by giving a host of that degree and a lower bound that applies to every finite abelian Cayley host of the graph.",
+      "credit": "Rigobert Fokam Souop and Laurent Bitjoka pose this subquestion in Problem One of Section Eight. They prove that every host has degree at least six in Example Four dot Eighteen and give a cyclic host of degree eight in Remark Five dot Three.",
+      "motivation": "The authors determine the minimum host degree of the original graph B to be six. Attaching a path of length two raises the minimum host order from twenty to thirty. The degree question asks what happens to the minimum degree when the host is free to have any finite order.",
+      "statement": "Determine the minimum degree $\\rho_{\\mathrm{ab}}(B^{\\prime})$ of a finite abelian Cayley graph that contains $B^{\\prime}$ as an induced subgraph. Give its exact value $d\\in\\{6,7,8\\}$, a host of degree $d$, and a proof that every finite abelian Cayley host for $B^{\\prime}$ has degree at least $d$.",
+      "title": "Minimum abelian Cayley host degree of the graph B prime"
+    },
+    "zh": {
+      "contribution": "给出扩展图的确切最小宿主度数、达到该度数的宿主，以及适用于每个有限阿贝尔 Cayley 宿主的度数下界。",
+      "credit": "Rigobert Fokam Souop 与 Laurent Bitjoka 在第八节第一题提出该子问。他们在例四点十八证明宿主度数至少为六，并在备注五点三给出度数为八的循环宿主。",
+      "motivation": "原作者已确定图 B 的最小宿主度数为六，而接上一条长度为二的路径使最小宿主阶数从二十升至三十。这一子问考察允许宿主取任意有限阶数时，扩展图的最小宿主度数如何变化。",
+      "statement": "确定含图 $B^{\\prime}$ 作为诱导子图的有限阿贝尔 Cayley 图的最小度数 $\\rho_{\\mathrm{ab}}(B^{\\prime})$。给出确切值 $d\\in\\{6,7,8\\}$ 和一个度数为 $d$ 的宿主，并证明 $B^{\\prime}$ 的每个有限阿贝尔 Cayley 宿主的度数至少为 $d$。",
+      "title": "图 B 撇的最小阿贝尔 Cayley 宿主度数"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-024942-6B60-MinimumAbelianCayleyHostDegreeOfBPrime",
+  "review_scope": {
+    "boundary_cases": "The edge relation is tested only on distinct vertices and zero exclusion rules out host loops. The lower bound covers every feasible degree, including degrees below the three candidates if such a host were proposed.",
+    "correspondence": {
+      "conclusion": "The degree must be one of six, seven and eight, must be achieved by a host, and must be at most the degree of every feasible host. The manuscript asks the contributor to identify the integer.",
+      "correspondence": "The Lean target uses an explicit edge list and a degree feasibility predicate. Its outer existential binds an eligible degree and the final universal implication compares it against every feasible degree over every finite abelian group.",
+      "definitions": "Definition 4.14 and Example 4.18 specify the graph. Definition 2.1 and its preceding paragraph specify the connection set and induced embedding. Definition 4.24 takes the least degree across all host orders.",
+      "hypotheses": "For each host the ambient group is finite and additive abelian, the connection set is symmetric and excludes zero, and an injective labelling satisfies both directions of the adjacency condition for distinct vertices.",
+      "reviewer": "site-review-pJx7CV8i69J0_0WOkCGtL67k25xc_yGJhsqc3LjK4yY",
+      "scope": "This review covers the separately requested degree of B prime. The other initial degree question concerns H, and the second sentence asks for two extrema over the cubic tree family. The manuscript requires an identified value, while the existential Lean proposition certifies range, attainment and minimality.",
+      "source_statement": "The first sentence of Problem 1 in Section 8 explicitly asks to determine the minimum abelian Cayley host degree of B prime, and gives the three possible values six, seven and eight."
+    },
+    "dependencies": "The manuscript uses Definitions 2.1, 4.14 and 4.24 and Example 4.18 to specify its objects. Example 4.18 and Remark 5.3 supply the known endpoints, recorded together in Proposition 5.4.",
+    "domains": "Graph vertices run over thirteen indices. Finite additive abelian groups have unrestricted order, connection sets are subsets of those groups, and the witness degree and competitor degrees are natural numbers.",
+    "nonvacuity": "Remark 5.3 exhibits an induced embedding into a cyclic group of order thirty with a connection set of size eight, so the class of feasible hosts is nonempty.",
+    "preparer": "site-publication-20003c523d58908d6f428f1e35fca3191c8ec589",
+    "reviewer": "site-review-pJx7CV8i69J0_0WOkCGtL67k25xc_yGJhsqc3LjK4yY",
+    "source_sha256": "b3ccf016a13f3c9dc4e72d6dcbe7012457d664f381876166401c276608bb1b27",
+    "target_digest": "46680c86388b09eaecfc2c3f113e21e39492422c1ce4799578ae737d99314cc9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rigobert Fokam Souop",
+      "Laurent Bitjoka"
+    ],
+    "locator": "Section Eight, Problem One, the minimum abelian Cayley host degree of B prime.",
+    "path": "README.md",
+    "prior_credit": "Fokam Souop and Bitjoka establish the degree lower bound of six in Example Four dot Eighteen using Corollary Four dot Seven. In Remark Five dot Three they give a cyclic host of degree eight and combine it with a finite computation to obtain the minimum host order of thirty. Proposition Five dot Four retains the degree range from six to eight.",
+    "revision": "20003c523d58908d6f428f1e35fca3191c8ec589",
+    "sha256": "b3ccf016a13f3c9dc4e72d6dcbe7012457d664f381876166401c276608bb1b27"
+  },
+  "source_digest": "b3ccf016a13f3c9dc4e72d6dcbe7012457d664f381876166401c276608bb1b27",
+  "sources": {
+    "README.md": {
+      "sha256": "b3ccf016a13f3c9dc4e72d6dcbe7012457d664f381876166401c276608bb1b27"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Group.Defs\nimport Mathlib.SetTheory.Cardinal.Finite\n\n/-- The edges of B prime, with one orientation per edge.\n    Vertex 0 is z. Vertices 1 through 5 are a₁, b₁, c₁, d₁, s₁.\n    Vertices 6 through 10 are a₂, b₂, c₂, d₂, s₂. Vertices 11 and 12 are ℓ₁ and ℓ₂. -/\ndef bPrimeEdges : List (Fin 13 × Fin 13) :=\n  [(1, 2), (1, 3), (1, 4), (2, 3), (2, 4), (3, 5), (4, 5),\n   (6, 7), (6, 8), (6, 9), (7, 8), (7, 9), (8, 10), (9, 10),\n   (0, 5), (0, 10), (0, 11), (11, 12)]\n\n/-- The connection set and induced labelling over a given additive abelian group. -/\ndef bPrimeHasHostOfDegreeOver (A : Type) [AddCommGroup A] (degree : ℕ) : Prop :=\n  ∃ (S : Set A) (label : Fin 13 → A),\n    0 ∉ S ∧ (∀ s ∈ S, -s ∈ S) ∧ Nat.card S = degree ∧\n    Function.Injective label ∧\n    ∀ u v : Fin 13, u ≠ v →\n      (((u, v) ∈ bPrimeEdges ∨ (v, u) ∈ bPrimeEdges) ↔ label u - label v ∈ S)\n\n/-- Feasibility at the specified degree over finite additive abelian groups of any order. -/\ndef bPrimeHasHostOfDegree (degree : ℕ) : Prop :=\n  ∃ (A : Type) (group : AddCommGroup A) (_ : Finite A),\n    @bPrimeHasHostOfDegreeOver A group degree\n\n/-- Problem 1 for B prime. The minimum is attained and bounds every feasible degree. -/\ndef wishpool_target_prop : Prop :=\n  ∃ degree : ℕ,\n    (degree = 6 ∨ degree = 7 ∨ degree = 8) ∧\n    bPrimeHasHostOfDegree degree ∧\n    ∀ otherDegree : ℕ, bPrimeHasHostOfDegree otherDegree → degree ≤ otherDegree\n",
+    "state": "preparing",
+    "target_digest": "46680c86388b09eaecfc2c3f113e21e39492422c1ce4799578ae737d99314cc9"
+  },
+  "target_id": "proposition"
+}
