@@ -24,6 +24,30 @@
           "value": "图 B 的最小阿贝尔 Cayley 宿主度数为六。这个子问考察允许宿主阶数变化时，增接一条长度为二的路径是否会提高最小宿主度数。"
         }
       },
+      "review": {
+        "boundary_cases": "The edge relation is tested only on distinct vertices and zero exclusion rules out host loops. The lower bound covers every feasible degree, including degrees below the three candidates if such a host were proposed.",
+        "correspondence": {
+          "conclusion": "The degree must be one of six, seven and eight, must be achieved by a host, and must be at most the degree of every feasible host. The manuscript asks the contributor to identify the integer.",
+          "correspondence": "The Lean target uses an explicit edge list and a degree feasibility predicate. Its outer existential binds an eligible degree and the final universal implication compares it against every feasible degree over every finite abelian group.",
+          "definitions": "Definition 4.14 and Example 4.18 specify the graph. Definition 2.1 and its preceding paragraph specify the connection set and induced embedding. Definition 4.24 takes the least degree across all host orders.",
+          "hypotheses": "For each host the ambient group is finite and additive abelian, the connection set is symmetric and excludes zero, and an injective labelling satisfies both directions of the adjacency condition for distinct vertices.",
+          "reviewer": "site-review-pJx7CV8i69J0_0WOkCGtL67k25xc_yGJhsqc3LjK4yY",
+          "scope": "This review covers the separately requested degree of B prime. The other initial degree question concerns H, and the second sentence asks for two extrema over the cubic tree family. The manuscript requires an identified value, while the existential Lean proposition certifies range, attainment and minimality.",
+          "source_statement": "The first sentence of Problem 1 in Section 8 explicitly asks to determine the minimum abelian Cayley host degree of B prime, and gives the three possible values six, seven and eight."
+        },
+        "dependencies": "The manuscript uses Definitions 2.1, 4.14 and 4.24 and Example 4.18 to specify its objects. Example 4.18 and Remark 5.3 supply the known endpoints, recorded together in Proposition 5.4.",
+        "domains": "Graph vertices run over thirteen indices. Finite additive abelian groups have unrestricted order, connection sets are subsets of those groups, and the witness degree and competitor degrees are natural numbers.",
+        "evidence": {
+          "audit_sha256": "f74253b4a179be2e0995803c8429989ac03c364b84084a42ae4dc922231a9488",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c0878de61713f5d41c8349b843f6e5367be8ac0bee5c33fc49aec40b47fa5b0f"
+        },
+        "nonvacuity": "Remark 5.3 exhibits an induced embedding into a cyclic group of order thirty with a connection set of size eight, so the class of feasible hosts is nonempty.",
+        "preparer": "site-publication-20003c523d58908d6f428f1e35fca3191c8ec589",
+        "reviewer": "site-review-pJx7CV8i69J0_0WOkCGtL67k25xc_yGJhsqc3LjK4yY",
+        "source_sha256": "b3ccf016a13f3c9dc4e72d6dcbe7012457d664f381876166401c276608bb1b27",
+        "target_digest": "46680c86388b09eaecfc2c3f113e21e39492422c1ce4799578ae737d99314cc9"
+      },
       "source": {
         "authors": [
           "Rigobert Fokam Souop",
@@ -35,7 +59,7 @@
         "revision": "20003c523d58908d6f428f1e35fca3191c8ec589",
         "sha256": "b3ccf016a13f3c9dc4e72d6dcbe7012457d664f381876166401c276608bb1b27"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "46680c86388b09eaecfc2c3f113e21e39492422c1ce4799578ae737d99314cc9"
     }
   }
