@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The edge list contains neither a repeated undirected edge nor a loop. The pendant endpoint has degree one, and the center has degree three.",
+      "clause": "graph",
+      "conclusion": "The eighteen unordered edges of the resulting graph are each represented once. Adjacency later accepts either orientation of each listed edge.",
+      "definitions": "Each subdivided complete graph has the seven edges in Equation 9. The other four edges join the center to each subdivision vertex and attach the two-edge path.",
+      "dependencies": "Definition 4.14 and Equation 9 give the two copies and the center. Example 4.18 gives the pendant path.",
+      "hypotheses": "All vertices of the two copies, the center and both added path vertices are distinct by their indices in the thirteen-element vertex type.",
+      "nonvacuity": "The graph is explicitly realized on thirteen indices and the paper gives a host for this very edge pattern.",
+      "quantifiers": "The fixed graph has thirteen vertices, consisting of two disjoint groups of five and three vertices for the join and attached path.",
+      "scope_and_credit": "Both parts of the construction come from Fokam Souop and Bitjoka, and the resulting graph is the one named in their degree subquestion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Groups with fewer than thirteen elements cannot support the required injective labelling, including the group of order one.",
+      "clause": "ambient-group",
+      "conclusion": "The target ranges over all orders and includes cyclic and noncyclic group structures when looking for or comparing hosts.",
+      "definitions": "An ambient host is represented by the group of its Cayley construction. Every finite abelian group admits a model in the ambient type universe.",
+      "dependencies": "Definition 2.1 gives the group hypothesis and Definition 4.24 explicitly minimises over all orders.",
+      "hypotheses": "Finiteness and the additive abelian group laws are imposed for each host, and the order of the host is unrestricted.",
+      "nonvacuity": "The paper provides a concrete admissible ambient group, the cyclic group of order thirty.",
+      "quantifiers": "At each degree the feasibility predicate existentially quantifies the ambient type, additive abelian group structure and proof of finiteness.",
+      "scope_and_credit": "The all-orders quantifier is essential in the authors' degree question and permits consideration of orders above thirty.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Excluding zero prevents loops. Nonzero self-inverse group elements are allowed and each contributes one member to the degree count.",
+      "clause": "connection-and-degree",
+      "conclusion": "The natural cardinality of the subset equals the specified host degree. The distinct-vertex test in the embedding clause applies the same difference rule.",
+      "definitions": "The host adjacency rule uses differences. Translation gives a bijection between the connection set and the neighbors of each vertex, giving degree equal to its cardinality.",
+      "dependencies": "The connection set appears in the opening paragraph of Section 2, and Definition 2.1 identifies its cardinality as the degree.",
+      "hypotheses": "The subset excludes zero and is closed under additive inversion. Since negation is involutive, this closure gives exactly the symmetry of the manuscript.",
+      "nonvacuity": "The cyclic example in Remark 5.3 uses eight distinct nonzero residues in four inverse pairs.",
+      "quantifiers": "For each chosen group a subset is existentially selected, and the closure rule applies to every member of that subset.",
+      "scope_and_credit": "The paper separates the size of the connection set from the order of the group, including when it reports the cyclic example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated vertex pairs are excluded as in Definition 2.1. Host loops are independently avoided by exclusion of zero from the connection set.",
+      "clause": "induced-embedding",
+      "conclusion": "The equivalence requires preservation of edges and of nonedges, which characterises an induced embedding.",
+      "definitions": "The graph adjacency predicate consults the list in both orientations. The corresponding Cayley predicate tests the difference of the two labels.",
+      "dependencies": "Definition 2.1 uses the same ordered difference and the same distinctness and injectivity requirements.",
+      "hypotheses": "The labelling is injective on all thirteen vertices, and the equivalence is required whenever those vertices are distinct.",
+      "nonvacuity": "The labelling in Remark 5.3 gives distinct residues for all thirteen vertices and is reported as an induced embedding.",
+      "quantifiers": "The chosen labelling is subject to a universal condition for every ordered pair of distinct vertices of the fixed graph.",
+      "scope_and_credit": "This is the authors' induced embedding convention for B prime, and covers every pair independently of which way its edge appears in the list.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Either endpoint or the middle value is admitted as a possible answer. The admissible lower bound and attaining upper witness do not eliminate the middle option.",
+      "clause": "candidate-and-attainment",
+      "conclusion": "The candidate is attained and is used again in the universal lower bound. The manuscript additionally asks the solution to name the numeral.",
+      "definitions": "The three disjuncts encode membership in the stated three-element set. Feasibility is induced embedding with connection set cardinality equal to that candidate.",
+      "dependencies": "Problem 1 explicitly gives the three candidates. Proposition 5.4 records the same degree interval, with attainment of the upper endpoint in Remark 5.3.",
+      "hypotheses": "Exactly one of the three integers can be the least feasible one. The target introduces no prior assumption about which candidate is achievable.",
+      "nonvacuity": "The paper's degree-eight witness establishes feasibility at one candidate. Example 4.18 proves the universal lower endpoint of six.",
+      "quantifiers": "The target existentially binds a single natural candidate degree and requires a host at exactly that degree.",
+      "scope_and_credit": "The authors publish both endpoints and leave the exact value open. The existential Lean statement alone can be proved without identifying the numeral.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison is inclusive and permits another host of the same degree. It covers feasible degrees outside the candidate set as well.",
+      "clause": "universal-minimality",
+      "conclusion": "The inequality places the selected degree on the smaller side. A lower bound valid for every feasible degree and attained by a host determines the unique minimum.",
+      "definitions": "Combining an attained degree with a lower bound valid for all feasible degrees is the definition of the least feasible degree.",
+      "dependencies": "Definition 4.24 defines the least degree over all orders. Remark 5.3 rules out some host orders and leaves open the exact all-orders degree.",
+      "hypotheses": "The competitor is governed by the same induced embedding predicate, with its own ambient group and unrestricted finite order.",
+      "nonvacuity": "An attained witness is a separate conjunct, so one cannot discharge the minimum condition using an empty feasible class.",
+      "quantifiers": "Every competing natural degree is quantified universally and the implication applies whenever some host with that degree exists.",
+      "scope_and_credit": "The first sentence of Problem 1 assigns this comparison to B prime. The three other requests of Problem 1 have distinct graph or extremum scopes.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c0878de61713f5d41c8349b843f6e5367be8ac0bee5c33fc49aec40b47fa5b0f",
+  "repository": "lean4human/L4H-20261212-024942-6B60-MinimumAbelianCayleyHostDegreeOfBPrime",
+  "reviewer_operation": "site-review-pJx7CV8i69J0_0WOkCGtL67k25xc_yGJhsqc3LjK4yY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The manuscript spells out the separate request in the first sentence of Problem 1 for the graph B prime. The clauses cover its complete construction, every host group, the symmetric connection set and its degree, the full induced labelling condition, the allowed attained degree and the comparison with all feasible degrees. The answer must identify the numeral, while the Lean proposition expresses existence of an attained minimum within the stated range. The source's questions about H and the tree family appear at the same location and have their own graph or extremum.",
+  "source_digest": "b3ccf016a13f3c9dc4e72d6dcbe7012457d664f381876166401c276608bb1b27",
+  "target_id": "proposition"
+}
